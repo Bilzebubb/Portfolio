@@ -19,7 +19,7 @@ export const profile = {
   badge: "Lulusan SMK · Siap Kerja",
   location: "Cimahi, Jawa Barat",
   status: "Sedang mencari pekerjaan",
-  email: "emailmu@gmail.com", // TODO: ganti dengan email asli
+  email: "febrielmeziadinaldi@gmail.com",
   whatsapp: "", // TODO: isi nomor format 628xxxxxxxxxx agar tombol WhatsApp muncul
   github: "https://github.com/Bilzebubb",
 };
@@ -54,12 +54,12 @@ export const softSkills = [
 
 export const experiences = [
   {
-    title: "Praktek Kerja Lapangan (PKL)",
+    title: "Praktik Kerja Lapangan (PKL)",
     icon: Briefcase,
-    location: "Cimahi, Jawa Barat",
-    date: "Okt 2025",
+    location: "PT ForIT Asta Solusindo, Cimahi",
+    date: "Jul - Nov 2025",
     description:
-      "Bekerja langsung di lingkungan kantor: mengikuti jam kerja, menyelesaikan tugas dari atasan, dan berkoordinasi dengan rekan kerja.",
+      "5 bulan bekerja di perusahaan dengan hasil penilaian Sangat Baik: mengikuti jam kerja, menyelesaikan tugas dari atasan, dan berkoordinasi dengan rekan kerja.",
   },
   {
     title: "Proyek Akhir Sekolah",
@@ -152,6 +152,38 @@ export const certificates = [
     color: "#477d95",
     icon: Award,
     link: "#",
+  },
+  {
+    title: "Sertifikat Praktik Kerja Lapangan (Sangat Baik)",
+    issuer: "PT ForIT Asta Solusindo",
+    date: "Nov 2025",
+    color: "#8a6100",
+    icon: Award,
+    link: "#", // PDF asli memuat NISN, jadi sengaja tidak dipasang
+  },
+  {
+    title: "Belajar JavaScript Dasar",
+    issuer: "Academy Sekolahan (SID)",
+    date: "Jul 2025",
+    color: "#a56752",
+    icon: Award,
+    link: "/sertifikat/javascript-dasar.jpg",
+  },
+  {
+    title: "Belajar HTML dan CSS Dasar",
+    issuer: "Academy Sekolahan (SID)",
+    date: "Jul 2025",
+    color: "#006450",
+    icon: Award,
+    link: "/sertifikat/html-css-dasar.jpg",
+  },
+  {
+    title: "Belajar Menggunakan Bootstrap Framework",
+    issuer: "Academy Sekolahan (SID)",
+    date: "Jul 2025",
+    color: "#1e3264",
+    icon: Award,
+    link: "/sertifikat/bootstrap.jpg",
   },
   {
     title: "Memulai Pemrograman dengan Python",
