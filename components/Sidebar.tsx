@@ -1,63 +1,66 @@
-import { Home, Search, Library, Plus, ArrowRight } from "lucide-react";
+import { Home, Library, Mail } from "lucide-react";
 
+// Setiap "playlist" adalah tautan ke bagian halaman.
+const playlists = [
+  { href: "#about", title: "Tentang Saya", sub: "Profil", initials: "TS", color: "from-rose-500 to-red-800" },
+  { href: "#experience", title: "Pengalaman", sub: "Riwayat", initials: "PG", color: "from-emerald-500 to-teal-700" },
+  { href: "#projects", title: "Karya", sub: "Hasil kerja", initials: "KR", color: "from-orange-400 to-amber-700" },
+  { href: "#certificates", title: "Sertifikat", sub: "Pencapaian", initials: "SR", color: "from-lime-600 to-green-900" },
+];
+
+// HP: disembunyikan (diganti navigasi bawah di PlayerBar). Tablet: ikon saja. Desktop: lengkap.
 export default function Sidebar() {
   return (
-    <aside className="w-64 bg-black h-full hidden md:flex flex-col gap-2 p-2 shrink-0">
-      {/* Top Menu */}
-      <div className="bg-[#121212] rounded-lg p-4 flex flex-col gap-4">
+    <aside className="w-[88px] lg:w-64 bg-black h-full hidden md:flex flex-col gap-2 p-2 shrink-0">
+      <nav className="bg-[#121212] rounded-lg p-2 lg:p-3 flex flex-col gap-1">
         <a
           href="#home"
-          className="flex items-center gap-4 text-white font-bold hover:text-white transition-colors cursor-pointer"
+          title="Beranda"
+          className="flex items-center justify-center lg:justify-start gap-4 p-2 rounded-md text-white font-bold"
         >
           <Home className="w-6 h-6" />
-          <span>Home</span>
+          <span className="hidden lg:inline">Beranda</span>
         </a>
-        <div className="flex items-center gap-4 text-gray-400 font-bold hover:text-white transition-colors cursor-not-allowed">
-          <Search className="w-6 h-6" />
-          <span>Search</span>
-        </div>
-      </div>
+        <a
+          href="#contact"
+          title="Hubungi Saya"
+          className="flex items-center justify-center lg:justify-start gap-4 p-2 rounded-md text-gray-400 font-bold hover:text-white transition-colors"
+        >
+          <Mail className="w-6 h-6" />
+          <span className="hidden lg:inline">Hubungi Saya</span>
+        </a>
+      </nav>
 
-      {/* Library Section */}
       <div className="bg-[#121212] rounded-lg p-2 flex-1 flex flex-col">
-        <div className="flex items-center justify-between p-2 text-gray-400 font-bold">
-          <a
-            href="#projects"
-            className="flex items-center gap-2 hover:text-white transition-colors"
-          >
-            <Library className="w-6 h-6" />
-            <span>Your Library</span>
-          </a>
-          <div className="flex gap-2">
-            <Plus className="w-5 h-5 hover:text-white hover:bg-white/10 rounded-full cursor-pointer p-0.5 transition-all" />
-            <ArrowRight className="w-5 h-5 hover:text-white hover:bg-white/10 rounded-full cursor-pointer p-0.5 transition-all" />
-          </div>
+        <div
+          title="Koleksi Saya"
+          className="flex items-center justify-center lg:justify-start gap-2 p-2 text-gray-400 font-bold"
+        >
+          <Library className="w-6 h-6" />
+          <span className="hidden lg:inline">Koleksi Saya</span>
         </div>
 
-        {/* Playlist/Projects List */}
-        <div className="mt-4 px-2 space-y-3 overflow-y-auto">
-          <div className="flex items-center gap-3 cursor-pointer group">
-            <div className="w-12 h-12 rounded bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg">
-              <span className="text-white text-xs font-bold">FE</span>
-            </div>
-            <div>
-              <p className="text-white font-medium group-hover:text-brand transition-colors">
-                Frontend Vibes
-              </p>
-              <p className="text-gray-400 text-sm">Next.js & React</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3 cursor-pointer group">
-            <div className="w-12 h-12 rounded bg-gradient-to-br from-blue-400 to-cyan-500 flex items-center justify-center shadow-lg">
-              <span className="text-white text-xs font-bold">FL</span>
-            </div>
-            <div>
-              <p className="text-white font-medium group-hover:text-brand transition-colors">
-                Mobile Dev
-              </p>
-              <p className="text-gray-400 text-sm">Flutter & Dart</p>
-            </div>
-          </div>
+        <div className="mt-2 space-y-1 overflow-y-auto">
+          {playlists.map((p) => (
+            <a
+              key={p.href}
+              href={p.href}
+              title={p.title}
+              className="flex items-center justify-center lg:justify-start gap-3 p-2 rounded-md hover:bg-white/10 transition-colors group"
+            >
+              <div
+                className={`w-12 h-12 shrink-0 rounded bg-linear-to-br ${p.color} flex items-center justify-center shadow-lg`}
+              >
+                <span className="text-white text-xs font-bold">{p.initials}</span>
+              </div>
+              <div className="hidden lg:block min-w-0">
+                <p className="text-white font-medium group-hover:text-brand transition-colors">
+                  {p.title}
+                </p>
+                <p className="text-gray-400 text-sm">Playlist · {p.sub}</p>
+              </div>
+            </a>
+          ))}
         </div>
       </div>
     </aside>

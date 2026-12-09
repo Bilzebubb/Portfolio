@@ -1,131 +1,154 @@
+// Semua isi portfolio ada di sini. Ubah file ini, bukan app/page.tsx.
 import {
-  Code2,
-  LayoutTemplate,
-  Database,
-  Smartphone,
-  Palette,
-  MonitorPlay,
-  Cpu,
-  MessagesSquare,
+  Award,
+  BookOpen,
+  Briefcase,
+  Headphones,
+  HeartHandshake,
+  NotebookPen,
+  School,
+  StickyNote,
   Users,
-  BrainCircuit,
-  Timer,
-  Workflow,
 } from "lucide-react";
 
-export const technicalSkills = [
-  { name: "HTML & CSS", icon: LayoutTemplate },
-  { name: "JavaScript", icon: Code2 },
-  { name: "Bootstrap", icon: LayoutTemplate },
-  { name: "Flutter", icon: Smartphone },
-  { name: "Java", icon: Code2 },
-  { name: "Python Dasar", icon: Code2 },
-  { name: "MySQL", icon: Database },
-  { name: "Figma", icon: Palette },
-  { name: "Arduino", icon: Cpu },
+export const profile = {
+  name: "Febriel Mezia D",
+  shortName: "Febriel M.D.",
+  badge: "Lulusan SMK · Siap Kerja",
+  location: "Cimahi, Jawa Barat",
+  status: "Sedang mencari pekerjaan",
+  email: "emailmu@gmail.com", // TODO: ganti dengan email asli
+  whatsapp: "", // TODO: isi nomor format 628xxxxxxxxxx agar tombol WhatsApp muncul
+  github: "https://github.com/febriel-md",
+};
+
+// Urutan bagian halaman; dipakai player bar untuk "lagu yang sedang diputar".
+export const sections = [
+  { id: "home", title: "Profil" },
+  { id: "about", title: "Tentang Saya" },
+  { id: "experience", title: "Pengalaman" },
+  { id: "projects", title: "Karya" },
+  { id: "certificates", title: "Sertifikat" },
+  { id: "contact", title: "Hubungi Saya" },
+];
+
+export const skills = [
+  "Mengoperasikan Komputer",
+  "Desain Grafis (Figma)",
+  "Pengelolaan Data",
+  "Membuat Website",
+  "Membuat Aplikasi HP",
+  "Elektronika Dasar (Arduino)",
 ];
 
 export const softSkills = [
-  { name: "Komunikasi", icon: MessagesSquare },
-  { name: "Teamwork", icon: Users },
-  { name: "Problem Solving", icon: BrainCircuit },
-  { name: "Adaptability", icon: Workflow },
-  { name: "Time Management", icon: Timer },
+  "Komunikasi",
+  "Kerja Sama Tim",
+  "Pemecahan Masalah",
+  "Mudah Beradaptasi",
+  "Manajemen Waktu",
+  "Cepat Belajar",
 ];
 
 export const experiences = [
   {
     title: "Praktek Kerja Lapangan (PKL)",
+    icon: Briefcase,
     location: "Cimahi, Jawa Barat",
     date: "Okt 2025",
     description:
-      "Terjun langsung ke lingkungan profesional, mengaplikasikan logika pemrograman dan pemecahan masalah dalam skenario industri nyata.",
+      "Bekerja langsung di lingkungan kantor: mengikuti jam kerja, menyelesaikan tugas dari atasan, dan berkoordinasi dengan rekan kerja.",
   },
   {
-    title: "Pengembangan Proyek Sekolah (PSAJ)",
-    location: "SMK Rekayasa Perangkat Lunak",
-    date: "2024 - Sekarang",
+    title: "Proyek Akhir Sekolah",
+    icon: Users,
+    location: "SMK",
+    date: "2024 - 2026",
     description:
-      "Memimpin dan berkolaborasi dalam berbagai tugas akhir, merancang database, dan membangun antarmuka aplikasi berorientasi pengguna.",
+      "Memimpin kelompok, membagi tugas, dan menyelesaikan proyek tepat waktu sampai tahap presentasi.",
   },
   {
-    title: "Eksplorasi & Belajar Mandiri",
+    title: "Belajar Mandiri",
+    icon: BookOpen,
     location: "Cimahi & Bandung",
     date: "2023 - Sekarang",
     description:
-      "Eksplorasi mendalam pada ekosistem Flutter, desain antarmuka modern, dan administrasi sistem berbasis Linux.",
+      "Rutin mempelajari hal baru secara mandiri lewat kursus online, mulai dari desain hingga teknologi.",
   },
 ];
 
+// Ditampilkan sebagai "album" dengan sampul berwarna. link "#" = belum ada tautan.
 export const projects = [
   {
-    title: "Notes App Flutter",
+    title: "Stella Journal",
     description:
-      "Aplikasi pencatatan yang efisien dengan penyimpanan lokal (SQLite) dan antarmuka material design yang mulus.",
-    tech: ["Flutter", "Dart", "SQLite"],
-    github: "https://github.com/febriel-md",
-    demo: "#",
+      "Aplikasi pengatur waktu belajar dan pencatat kebiasaan harian agar lebih produktif.",
+    color: "#e13300",
+    icon: NotebookPen,
+    link: "https://github.com/febriel-md",
   },
   {
-    title: "Stella Journal - Study Timer",
-    description:
-      "Aplikasi manajemen waktu dan habit tracking dengan fitur mindfulness untuk meningkatkan produktivitas belajar.",
-    tech: ["Flutter", "Figma", "Local Storage"],
-    github: "https://github.com/febriel-md",
-    demo: "#",
+    title: "Aplikasi Catatan",
+    description: "Aplikasi sederhana untuk mencatat hal penting sehari-hari.",
+    color: "#27856a",
+    icon: StickyNote,
+    link: "https://github.com/febriel-md",
   },
   {
     title: "Website Sekolah",
     description:
-      "Portal informasi sekolah interaktif dengan desain modern, menyajikan data akademik dan berita terkini secara responsif.",
-    tech: ["HTML", "CSS", "JavaScript", "Bootstrap"],
-    github: "https://github.com/febriel-md",
-    demo: "#",
+      "Halaman informasi sekolah berisi berita dan data akademik yang mudah dibuka di HP.",
+    color: "#1e3264",
+    icon: School,
+    link: "https://github.com/febriel-md",
   },
   {
-    title: "Premium Portfolio Website",
-    description:
-      "Website portfolio pribadi dengan estetika dark mode, glassmorphism, dan animasi performa tinggi.",
-    tech: ["Next.js", "Tailwind CSS", "Framer Motion"],
-    github: "https://github.com/febriel-md",
-    demo: "#",
+    title: "Friendship Level",
+    description: "Aplikasi kuis seru untuk mengukur kedekatan antar teman.",
+    color: "#dc148c",
+    icon: HeartHandshake,
+    link: "https://github.com/febriel-md",
   },
   {
-    title: "Friendship Level App",
-    description:
-      "Aplikasi sosial interaktif untuk mengukur dan melacak kedekatan hubungan antar teman melalui serangkaian kuis dan metrik.",
-    tech: ["Flutter", "Figma", "Firebase"],
-    github: "https://github.com/febriel-md",
-    demo: "#",
+    title: "Portfolio Ini",
+    description: "Website pribadi bergaya aplikasi musik yang saya rancang sendiri.",
+    color: "#ba5d07",
+    icon: Headphones,
+    link: "https://github.com/febriel-md",
   },
 ];
+
 export const certificates = [
   {
     title: "Sertifikat Kompetensi Keahlian (LSP-BNSP)",
-    issuer: "Badan Nasional Sertifikasi Profesi (Ujikom RPL)",
+    issuer: "Badan Nasional Sertifikasi Profesi",
     date: "Mei 2026",
-    image: "🎓",
+    color: "#8c1932",
+    icon: Award,
     link: "#", // Link ke PDF atau gambar sertifikatmu nanti
   },
   {
     title: "Belajar Membuat Aplikasi Flutter untuk Pemula",
     issuer: "Dicoding Indonesia",
     date: "Maret 2026",
-    image: "📱",
+    color: "#477d95",
+    icon: Award,
     link: "#",
   },
   {
     title: "Memulai Pemrograman dengan Python",
     issuer: "Dicoding Indonesia",
     date: "Jan 2025",
-    image: "🐍",
+    color: "#503750",
+    icon: Award,
     link: "#",
   },
   {
     title: "Responsive Web Design",
     issuer: "freeCodeCamp",
     date: "Agt 2024",
-    image: "🌐",
+    color: "#148a08",
+    icon: Award,
     link: "#",
   },
 ];

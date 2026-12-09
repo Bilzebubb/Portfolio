@@ -5,6 +5,7 @@
   --color-background: #121212;
   --color-surface: #181818;
   --color-surfaceHover: #282828;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
@@ -13,6 +14,23 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+#scroller {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  #scroller {
+    scroll-behavior: auto;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 body {
@@ -30,7 +48,13 @@ h6 {
   color: #ffffff;
 }
 
-/* custom scrollbar */
+/* custom scrollbar: Firefox/Zen pakai scrollbar-color, Chrome/Safari pakai ::-webkit-scrollbar */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+  }
+}
 ::-webkit-scrollbar {
   width: 12px;
 }
@@ -44,4 +68,12 @@ h6 {
 }
 ::-webkit-scrollbar-thumb:hover {
   background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Rak kartu yang digeser di HP: sembunyikan scrollbar, tetap bisa digeser. */
+.shelf {
+  scrollbar-width: none;
+}
+.shelf::-webkit-scrollbar {
+  display: none;
 }
