@@ -1,6 +1,8 @@
 // Semua isi portfolio ada di sini. Ubah file ini, bukan app/page.tsx.
 import {
   Award,
+  Crown,
+  Tv,
   BookOpen,
   Briefcase,
   Headphones,
@@ -19,7 +21,7 @@ export const profile = {
   status: "Sedang mencari pekerjaan",
   email: "emailmu@gmail.com", // TODO: ganti dengan email asli
   whatsapp: "", // TODO: isi nomor format 628xxxxxxxxxx agar tombol WhatsApp muncul
-  github: "https://github.com/febriel-md",
+  github: "https://github.com/Bilzebubb",
 };
 
 // Urutan bagian halaman; dipakai player bar untuk "lagu yang sedang diputar".
@@ -80,19 +82,35 @@ export const experiences = [
 // Ditampilkan sebagai "album" dengan sampul berwarna. link "#" = belum ada tautan.
 export const projects = [
   {
+    title: "Wibawang",
+    description:
+      "Aplikasi gratis untuk nonton anime dan baca komik di Android, Windows, macOS, dan Linux. Tanpa akun dan tanpa iklan.",
+    color: "#e8115b",
+    icon: Tv,
+    link: "https://wibawang.pages.dev",
+  },
+  {
+    title: "Chess RPG",
+    description:
+      "Permainan catur dengan kemampuan khusus untuk tiap bidak. Bisa main berdua, lawan komputer, atau online bersama teman.",
+    color: "#0d73ec",
+    icon: Crown,
+    link: "https://chess-rpg-five.vercel.app",
+  },
+  {
     title: "Stella Journal",
     description:
       "Aplikasi pengatur waktu belajar dan pencatat kebiasaan harian agar lebih produktif.",
     color: "#e13300",
     icon: NotebookPen,
-    link: "https://github.com/febriel-md",
+    link: "#", // repo private; isi link jika nanti dibuat publik
   },
   {
     title: "Aplikasi Catatan",
     description: "Aplikasi sederhana untuk mencatat hal penting sehari-hari.",
     color: "#27856a",
     icon: StickyNote,
-    link: "https://github.com/febriel-md",
+    link: "#", // repo private; isi link jika nanti dibuat publik
   },
   {
     title: "Website Sekolah",
@@ -100,21 +118,21 @@ export const projects = [
       "Halaman informasi sekolah berisi berita dan data akademik yang mudah dibuka di HP.",
     color: "#1e3264",
     icon: School,
-    link: "https://github.com/febriel-md",
+    link: "#", // repo private; isi link jika nanti dibuat publik
   },
   {
     title: "Friendship Level",
     description: "Aplikasi kuis seru untuk mengukur kedekatan antar teman.",
     color: "#dc148c",
     icon: HeartHandshake,
-    link: "https://github.com/febriel-md",
+    link: "#", // repo private; isi link jika nanti dibuat publik
   },
   {
     title: "Portfolio Ini",
     description: "Website pribadi bergaya aplikasi musik yang saya rancang sendiri.",
     color: "#ba5d07",
     icon: Headphones,
-    link: "https://github.com/febriel-md",
+    link: "#", // repo private; isi link jika nanti dibuat publik
   },
 ];
 
