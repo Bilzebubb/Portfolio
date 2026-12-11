@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T12:00:00Z",
+  "title": "Design System: Febriel Mezia Dinaldi Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "void": {
+        "role": "neutral",
+        "displayName": "Void",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "rgba(0,0,0,0.15)",
+          "rgba(0,0,0,0.2)",
+          "rgba(0,0,0,0.5)",
+          "rgba(0,0,0,0.6)",
+          "rgba(0,0,0,0.65)",
+          "rgba(0,0,0,0.75)",
+          "rgba(0,0,0,0.85)",
+          "#000000"
+        ],
+        "note": "Ramp is the opacity steps the build uses on the light side, not grey fills."
+      },
+      "light": {
+        "role": "neutral",
+        "displayName": "Warm Light",
+        "canonical": "#f6f3ec",
+        "tonalRamp": [
+          "rgba(246,243,236,0.15)",
+          "rgba(246,243,236,0.2)",
+          "rgba(246,243,236,0.45)",
+          "rgba(246,243,236,0.55)",
+          "rgba(246,243,236,0.6)",
+          "rgba(246,243,236,0.7)",
+          "rgba(246,243,236,0.85)",
+          "#f6f3ec"
+        ],
+        "note": "Ramp is the opacity steps the build uses on the dark side, not grey fills."
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name in the hero, with one italic word. The contact closer uses it at clamp(3rem,7vw,6.5rem)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles on a hairline, and the third-contact lines."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Item names. Italic for drawings and lightbox captions."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "About bio at 38ch. The hero lede is a smaller version."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions at 48 to 60ch, 70 to 80% opacity."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "All controls and small headings, in Bodoni 600 all-small-caps at 1.125rem (.label)."
+      },
+      "measure": {
+        "displayName": "Measure",
+        "purpose": "Measurements only: dates, plate captions, contact stamps, counters (.measure)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "diamond-ring-glow",
+        "value": "0 0 24px 10px rgba(246,243,236,0.9), 0 0 80px 28px rgba(246,243,236,0.45)",
+        "purpose": "Hero diamond-ring bead only."
+      },
+      {
+        "name": "diamond-ring-flare",
+        "value": "0 0 30px 14px rgba(246,243,236,0.95), 0 0 120px 40px rgba(246,243,236,0.5)",
+        "purpose": "Third-contact bead."
+      },
+      {
+        "name": "limb-ring",
+        "value": "0 0 0 1px rgba(246,243,236,0.9)",
+        "purpose": "Outlines the moon disc on the third-contact stage."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Button gap widening, arrow nudges, gallery image scale."
+      },
+      {
+        "name": "duration-standard",
+        "value": "300ms",
+        "purpose": "Hover state transitions."
+      },
+      {
+        "name": "rail-spring",
+        "value": "spring(stiffness 220, damping 32)",
+        "purpose": "Contact-rail diamond following scroll."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "MotionConfig reducedMotion=user + motion-reduce: overrides + scroll-behavior:auto",
+        "purpose": "Static eclipse and a hard light boundary in place of the wipe."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px",
+        "note": "Contact rail, nav text labels and two-column grids appear."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid plate in the opposite tone. Light on the dark side.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Masuki gerhana <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 5v14M19 12l-7 7-7-7\"/></svg></a>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; gap:12px; padding:16px 24px; background:#f6f3ec; color:#000; border-radius:0; font-family:'Bodoni Moda',Georgia,serif; font-size:1.125rem; font-weight:600; font-variant-caps:all-small-caps; letter-spacing:0.1em; line-height:1.2; text-decoration:none; transition:gap 300ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { gap:16px; } .ds-btn-primary:focus-visible { outline:1px solid currentColor; outline-offset:4px; }"
+    },
+    {
+      "name": "Primary Button (light side)",
+      "kind": "button",
+      "refersTo": "button-primary-light-side",
+      "description": "The same plate after third contact: void on light.",
+      "html": "<div class=\"ds-side-light\"><a class=\"ds-btn-primary-l\" href=\"#\">Kirim email</a></div>",
+      "css": ".ds-side-light { background:#f6f3ec; padding:24px; } .ds-btn-primary-l { display:inline-flex; align-items:center; gap:12px; padding:16px 24px; background:#000; color:#f6f3ec; border-radius:0; font-family:'Bodoni Moda',Georgia,serif; font-size:1.125rem; font-weight:600; font-variant-caps:all-small-caps; letter-spacing:0.1em; text-decoration:none; transition:gap 300ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary-l:hover { gap:16px; } .ds-btn-primary-l:focus-visible { outline:1px solid currentColor; outline-offset:4px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action: 1px border at 60% of the ink tone, full on hover.",
+      "html": "<div class=\"ds-void\"><a class=\"ds-btn-outline\" href=\"#\">Kirim email</a></div>",
+      "css": ".ds-void { background:#000; padding:24px; } .ds-btn-outline { display:inline-flex; align-items:center; padding:16px 24px; color:#f6f3ec; border:1px solid rgba(246,243,236,0.6); border-radius:0; font-family:'Bodoni Moda',Georgia,serif; font-size:1.125rem; font-weight:600; font-variant-caps:all-small-caps; letter-spacing:0.1em; text-decoration:none; transition:border-color 150ms; } .ds-btn-outline:hover { border-color:#f6f3ec; } .ds-btn-outline:focus-visible { outline:1px solid currentColor; outline-offset:4px; }"
+    },
+    {
+      "name": "Link-out",
+      "kind": "custom",
+      "refersTo": "link-underline",
+      "description": "Label with a 50% underline rule and an up-right arrow that nudges on hover.",
+      "html": "<div class=\"ds-void2\"><a class=\"ds-linkout\" href=\"#\">Kunjungi <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a></div>",
+      "css": ".ds-void2 { background:#000; padding:24px; } .ds-linkout { display:inline-flex; align-items:center; gap:8px; padding-bottom:4px; color:#f6f3ec; border-bottom:1px solid rgba(246,243,236,0.5); font-family:'Bodoni Moda',Georgia,serif; font-size:1.125rem; font-weight:600; font-variant-caps:all-small-caps; letter-spacing:0.1em; text-decoration:none; } .ds-linkout svg { transition:transform 300ms cubic-bezier(0.16,1,0.3,1); } .ds-linkout:hover { border-color:#f6f3ec; } .ds-linkout:hover svg { transform:translate(2px,-2px); } .ds-linkout:focus-visible { outline:1px solid currentColor; outline-offset:4px; }"
+    },
+    {
+      "name": "Phase Navigation",
+      "kind": "nav",
+      "refersTo": "nav-phase-link",
+      "description": "Phase-glyph links. Inactive at 55%, current at 100% with a larger glyph.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 16 16\"><defs><mask id=\"dsm1\"><rect width=\"16\" height=\"16\" fill=\"white\"/><circle cx=\"16.4\" cy=\"8\" r=\"6\" fill=\"black\"/></mask></defs><circle cx=\"8\" cy=\"8\" r=\"7.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.8\" opacity=\"0.5\"/><circle cx=\"8\" cy=\"8\" r=\"6\" fill=\"currentColor\" mask=\"url(#dsm1)\"/></svg>Tentang</a><a href=\"#\" aria-current=\"location\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><circle cx=\"8\" cy=\"8\" r=\"7.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.8\"/></svg>Karya</a></nav>",
+      "css": ".ds-nav { display:flex; gap:24px; background:#000; padding:12px 24px; } .ds-nav a { display:flex; align-items:center; gap:10px; height:44px; color:#f6f3ec; opacity:0.55; text-decoration:none; font-family:'Bodoni Moda',Georgia,serif; font-size:1.125rem; font-weight:600; font-variant-caps:all-small-caps; letter-spacing:0.1em; transition:opacity 300ms; } .ds-nav a:hover, .ds-nav a[aria-current] { opacity:1; } .ds-nav a:focus-visible { outline:1px solid currentColor; outline-offset:4px; }"
+    },
+    {
+      "name": "Section Head",
+      "kind": "custom",
+      "description": "Headline left, mono phase stamp with glyph right, over a 20% hairline.",
+      "html": "<div class=\"ds-head\"><h2>Pengalaman</h2><span>K2</span></div>",
+      "css": ".ds-head { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; padding:0 24px 24px; background:#000; color:#f6f3ec; border-bottom:1px solid rgba(246,243,236,0.2); } .ds-head h2 { margin:0; font-family:'Bodoni Moda',Georgia,serif; font-weight:400; font-size:4.5rem; line-height:1; letter-spacing:-0.02em; } .ds-head span { margin-bottom:6px; opacity:0.7; font-family:'JetBrains Mono',ui-monospace,monospace; font-size:0.6875rem; letter-spacing:0.16em; text-transform:uppercase; font-variant-numeric:tabular-nums; }"
+    },
+    {
+      "name": "Log Row",
+      "kind": "card",
+      "description": "Hairline-separated row with a measure-type date column; the system's card substitute.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-row-date\">Okt 2025</span><div><h3>PKL · Tim Dokumentasi</h3><p>PT FinTV Asia Subsidiaris</p></div></div>",
+      "css": ".ds-row { display:grid; grid-template-columns:9rem 1fr; gap:40px; padding:40px 24px; background:#000; color:#f6f3ec; border-bottom:1px solid rgba(246,243,236,0.15); font-family:'Bodoni Moda',Georgia,serif; } .ds-row-date { padding-top:8px; opacity:0.7; font-family:'JetBrains Mono',ui-monospace,monospace; font-size:0.6875rem; letter-spacing:0.16em; text-transform:uppercase; } .ds-row h3 { margin:0; font-weight:400; font-size:1.875rem; line-height:1.25; } .ds-row p { margin:4px 0 0; font-style:italic; font-size:1.125rem; opacity:0.7; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Gerhana Total",
+    "overview": "The page is one total solar eclipse, read as an observatory log. It opens in black with a moon disc ringed by a canvas-drawn corona, reaches totality at the works section, and then light returns: a circle of white wipes outward from the diamond-ring bead until the whole page has inverted. Everything after that point is set on the light side.\n\nThe system has two tones and no hue. Depth, hierarchy and state come from opacity, from hairline rules, and from the thin and heavy strokes of a high-contrast Didone face. Content is laid out as numbered plates and contact stamps (K1 to K4, Totalitas, Terang), with captions set in a small monospace like instrument readings. Density is low. Sections breathe on 112 to 160px of vertical space, and a single hairline under each heading is the main structural device.\n\nThe build rejects the dark developer-portfolio template: neon accent, particles, grotesk name, marquee.",
+    "keyCharacteristics": [
+      "Two tones, `void` and `light`, with one full-frame inversion at third contact.",
+      "Bodoni Moda carries display, reading text and control labels. JetBrains Mono is used only for measurements.",
+      "Moon-phase glyphs are the only marks of position and state.",
+      "Square corners and 1px hairlines. The only circles are celestial bodies and the lightbox controls.",
+      "Every raster is greyscale."
+    ],
+    "rules": [
+      {
+        "name": "The Two Tones Rule",
+        "body": "No third colour, and no grey fill. Secondary text, rules and borders are `void` or `light` at reduced opacity (text 55 to 85%, hairlines 15 to 20%, outline borders 45 to 60%), never a mixed hex.",
+        "section": "colors"
+      },
+      {
+        "name": "The Third Contact Rule",
+        "body": "The page inverts once, after Karya, by wrapping the remaining sections in `.side-light`, which swaps ground and ink and sets `color-scheme: light`. Components must work in both polarities: use `currentColor` or the opposite tone, never a hard-coded `light` on the light side. Fixed chrome (header, right rail) uses `mix-blend-mode: difference` so it inverts with the page.",
+        "section": "colors"
+      },
+      {
+        "name": "The Instrument Rule",
+        "body": "Mono is for measurements only: times, dates, counts, plate numbers, contact stamps. It is never used for a control or a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Italic Accent Rule",
+        "body": "Emphasis is a Bodoni italic word inside a roman line (*Mezia*, *cocok*, *kembali*). It is never colour, weight or underline.",
+        "section": "typography"
+      },
+      {
+        "name": "The Only Light Is Sunlight Rule",
+        "body": "Glow belongs to the sun: the corona and the bead. UI elements never glow, lift or cast shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use only `void` (#000000) and `light` (#f6f3ec), and make secondary text, rules and borders the same tone at reduced opacity.",
+      "**Do** build every component for both polarities, with `currentColor` or the opposite tone, because everything after third contact sits inside `.side-light`.",
+      "**Do** set controls in Bodoni label type (600, 1.125rem, all-small-caps, 0.1em) and readings in JetBrains Mono measure type (0.6875rem, uppercase, 0.16em, tabular numerals).",
+      "**Do** mark position and state with the moon-phase glyph and phase stamps (K1 to K4, Totalitas, Terang).",
+      "**Do** render every photo and drawing with `grayscale`. Drawings live only in the gallery plates; the hero moon stays a plain `void` disc.",
+      "**Do** give every scroll-driven or transform animation a reduced-motion path: `motion-reduce:` overrides for the static state, `MotionConfig reducedMotion=\"user\"`, and `scroll-behavior: auto`.",
+      "**Do** separate content with 1px hairlines at 15 to 20% opacity instead of cards or fills."
+    ],
+    "donts": [
+      "**Don't** introduce a hue, a neon accent, or a grey fill hex.",
+      "**Don't** use mono for buttons, nav or headings.",
+      "**Don't** add shadows or glows to UI. Glow belongs to the corona and the bead.",
+      "**Don't** round corners on buttons, images or rows. Circles are kept for celestial bodies and the lightbox controls.",
+      "**Don't** show the contact rail below lg.",
+      "**Don't** add particles, marquees or a grotesk display face."
+    ]
+  }
+}

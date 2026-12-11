@@ -1,11 +1,12 @@
 @import "tailwindcss";
 
+/* Dua nada saja: hitam pekat dan putih hangat. Teks sekunder = putih/hitam yang sama dengan opasitas lebih rendah. */
 @theme {
-  --color-brand: #1db954;
-  --color-background: #121212;
-  --color-surface: #181818;
-  --color-surfaceHover: #282828;
-  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --color-void: #000000;
+  --color-light: #f6f3ec;
+  --font-serif: var(--font-bodoni), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root {
@@ -14,66 +15,85 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: var(--color-void);
+  color: var(--color-light);
+  scrollbar-color: rgba(246, 243, 236, 0.35) var(--color-void);
 }
 
-#scroller {
-  scroll-behavior: smooth;
+body {
+  background: var(--color-void);
+}
+
+/* Sisi terang: setelah kontak ketiga, warna dibalik. */
+.side-light {
+  background: var(--color-light);
+  color: var(--color-void);
+  color-scheme: light;
+}
+
+/* Korona: putaran sangat pelan dan napas cahaya. */
+@keyframes corona-drift {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes corona-breathe {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 0.95;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html,
-  #scroller {
+  html {
     scroll-behavior: auto;
   }
 }
 
+::selection {
+  background: var(--color-light);
+  color: var(--color-void);
+}
+.side-light ::selection {
+  background: var(--color-void);
+  color: var(--color-light);
+}
+
 :focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
 }
 
-body {
-  background-color: #121212;
-  color: #b3b3b3;
-  overflow-x: hidden;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  color: #ffffff;
-}
-
-/* custom scrollbar: Firefox/Zen pakai scrollbar-color, Chrome/Safari pakai ::-webkit-scrollbar */
-@supports not selector(::-webkit-scrollbar) {
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
-  }
-}
 ::-webkit-scrollbar {
-  width: 12px;
+  width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--color-void);
 }
 ::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.3);
-  border: 3px solid #121212;
-  border-radius: 8px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(255, 255, 255, 0.5);
+  background: rgba(246, 243, 236, 0.35);
+  border: 3px solid var(--color-void);
+  border-radius: 10px;
 }
 
-/* Rak kartu yang digeser di HP: sembunyikan scrollbar, tetap bisa digeser. */
-.shelf {
-  scrollbar-width: none;
+/* Label kontrol dan judul kecil: Bodoni dalam kapital kecil berspasi. */
+.label {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-variant-caps: all-small-caps;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
 }
-.shelf::-webkit-scrollbar {
-  display: none;
+
+/* Label ukuran (waktu, tanggal, fase). */
+.measure {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
 }

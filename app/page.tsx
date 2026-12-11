@@ -1,314 +1,277 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Play, BadgeCheck, Clock, Mail, MessageCircle } from "lucide-react";
-import {
-  profile,
-  projects,
-  experiences,
-  skills,
-  softSkills,
-  certificates,
-} from "@/lib/data";
+import { ArrowDown, ArrowUp, ArrowUpRight, Mail, MessageCircle } from "lucide-react";
+import { profile, sections, experiences, projects } from "@/lib/data";
+import Nav from "@/components/Nav";
+import Eclipse from "@/components/Eclipse";
+import ThirdContact from "@/components/ThirdContact";
+import PhaseGlyph from "@/components/PhaseGlyph";
+import { Gallery, Certificates } from "@/components/Lightbox";
+import { MotionRoot, CopyEmail } from "@/components/Fx";
 
-// Warna diambil dari foto profil (jas biru dongker), seperti Spotify mewarnai halaman artis.
-const HERO = "#3d5170";
-const HERO_DARK = "#263449";
+const wrap = "mx-auto max-w-360 px-5 md:px-10 lg:pl-16 lg:pr-24";
+const phase = Object.fromEntries(sections.map((s) => [s.id, s]));
+const featured = projects.filter((p) => p.image);
+const others = projects.filter((p) => !p.image);
 
-type Album = {
-  title: string;
-  subtitle: string;
-  cover: string;
-  color: string;
-  icon: React.ComponentType<{ className?: string }>;
-  link: string;
-};
-
-function AlbumCard({ title, subtitle, cover, color, icon: Icon, link }: Album) {
-  const hasLink = link !== "#";
-  const body = (
-    <>
-      <div
-        className="relative aspect-square w-full rounded-md mb-3 p-4 flex flex-col justify-between shadow-[0_8px_24px_rgba(0,0,0,0.5)]"
-        style={{ backgroundColor: color }}
-      >
-        <Icon className="w-8 h-8 text-white/90" />
-        <span className="text-white text-lg font-black leading-tight line-clamp-3">
-          {cover}
-        </span>
-        {hasLink && (
-          <span className="absolute bottom-2 right-2 w-12 h-12 bg-brand rounded-full flex items-center justify-center shadow-[0_8px_8px_rgba(0,0,0,0.3)] opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-300">
-            <Play className="w-5 h-5 text-black fill-black ml-0.5" />
-          </span>
-        )}
-      </div>
-      <h3 className="text-white font-medium truncate">{title}</h3>
-      <p className="text-sm text-gray-400 line-clamp-2 mt-1">{subtitle}</p>
-    </>
-  );
-  const cls =
-    "group block shrink-0 w-[42vw] max-w-44 snap-start md:w-auto md:max-w-none rounded-md p-3 hover:bg-[#1f1f1f] transition-colors";
-  return hasLink ? (
-    <a href={link} target="_blank" rel="noreferrer" className={cls}>
-      {body}
+function Visit({ href, label = "Kunjungi" }: { href: string; label?: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="label group inline-flex items-center gap-2 border-b border-current/50 pb-1 transition-colors hover:border-current"
+    >
+      {label}
+      <ArrowUpRight
+        className="h-3.5 w-3.5 transition-transform duration-300 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+        aria-hidden
+      />
     </a>
-  ) : (
-    <div className={cls}>{body}</div>
+  );
+}
+
+// Judul bagian dengan label fase di sisi kanan, satu garis dasar, di atas garis rambut.
+function Head({ id, children }: { id: string; children: React.ReactNode }) {
+  const s = phase[id];
+  return (
+    <div className="mb-12 flex items-end justify-between gap-6 border-b border-current/20 pb-6 md:mb-16">
+      <h2 className="text-5xl leading-none tracking-[-0.02em] md:text-7xl">{children}</h2>
+      <span className="measure mb-1.5 flex shrink-0 items-center gap-2.5 opacity-70">
+        <PhaseGlyph cover={s.cover} id={`head-${id}`} />
+        {s.contact}
+      </span>
+    </div>
   );
 }
 
 export default function Home() {
-  // Header terisi warna setelah tombol play besar tergulir keluar layar, seperti di Spotify.
-  const [stuck, setStuck] = useState(false);
-  const playRef = useRef<HTMLAnchorElement>(null);
-  useEffect(() => {
-    const el = playRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => setStuck(!entry.isIntersecting),
-      { rootMargin: "-64px 0px 0px 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
   return (
-    <div className="pb-10">
-      <header
-        className="sticky top-0 z-40 h-16 flex items-center px-4 md:px-6 transition-colors duration-300"
-        style={{ backgroundColor: stuck ? HERO_DARK : "transparent" }}
-      >
-        <div
-          inert={!stuck}
-          className={`flex items-center gap-3 min-w-0 transition-opacity duration-300 ${stuck ? "opacity-100" : "opacity-0"}`}
+    <MotionRoot>
+      <Nav />
+
+      <main>
+        {/* PELAT I: gerhana di layar pertama */}
+        <section
+          id="top"
+          className={`${wrap} grid min-h-dvh items-center gap-x-16 gap-y-10 overflow-x-clip pb-24 pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:pb-28`}
         >
-          <a
-            href="#about"
-            aria-label="Mulai dari Tentang Saya"
-            className="w-10 h-10 shrink-0 bg-brand rounded-full flex items-center justify-center hover:scale-105 transition-transform"
-          >
-            <Play className="w-5 h-5 text-black fill-black ml-0.5" />
-          </a>
-          <span className="text-white text-xl md:text-2xl font-bold tracking-tight truncate">
-            {profile.name}
-          </span>
-        </div>
-      </header>
+          <figure className="mx-auto w-[68vw] max-w-[34rem] lg:order-2 lg:w-full">
+            <Eclipse />
+          </figure>
 
-      {/* HERO (gaya halaman profil) */}
-      <section
-        id="home"
-        className="-mt-16 pt-20 md:pt-24 pb-6 px-4 md:px-8"
-        style={{ background: `linear-gradient(${HERO}, ${HERO_DARK})` }}
-      >
-        <div className="flex flex-col md:flex-row items-center md:items-end gap-5 md:gap-6 text-center md:text-left">
-          <div className="w-40 h-40 sm:w-48 sm:h-48 lg:w-58 lg:h-58 rounded-full shadow-[0_4px_60px_rgba(0,0,0,0.5)] overflow-hidden shrink-0">
-            <Image
-              src="/images/Febriel-Mezia-Dinaldi.jpg"
-              alt={profile.name}
-              width={232}
-              height={232}
-              loading="eager"
-              className="w-full h-full object-cover object-[50%_30%]"
-            />
-          </div>
-          <div className="min-w-0 pb-1">
-            <h1 className="text-5xl sm:text-6xl xl:text-7xl 2xl:text-8xl font-black tracking-[-0.04em] leading-none text-white text-balance">
-              {profile.name}
+          <div className="lg:order-1">
+            <h1 className="text-[clamp(3.5rem,8.6vw,8rem)] leading-[0.86] tracking-[-0.02em]">
+              Febriel
+              <br />
+              <em>Mezia</em> Dinaldi
             </h1>
-            <p className="mt-4 md:mt-5 flex flex-wrap items-center justify-center md:justify-start gap-x-1.5 gap-y-1 text-sm font-medium text-white">
-              <BadgeCheck className="w-5 h-5 fill-[#4cb3ff] text-white" />
-              <span>{profile.badge}</span>
-              <span aria-hidden>•</span>
-              <span className="text-white/80">{profile.location}</span>
+            <p className="mt-8 max-w-[30ch] text-xl leading-snug opacity-85 md:text-2xl">
+              {profile.tagline}
             </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Sisa halaman: warna hero memudar ke gelap, khas Spotify */}
-      <div
-        style={{
-          background: `linear-gradient(rgba(0,0,0,0.6), #121212 232px), ${HERO_DARK}`,
-        }}
-      >
-        <section className="px-4 md:px-8 py-6 flex items-center gap-6">
-          <a
-            ref={playRef}
-            href="#about"
-            aria-label="Mulai dari Tentang Saya"
-            className="w-14 h-14 bg-brand rounded-full flex items-center justify-center hover:scale-105 hover:bg-[#3be477] transition shadow-[0_8px_8px_rgba(0,0,0,0.3)]"
-          >
-            <Play className="w-6 h-6 text-black fill-black ml-0.5" />
-          </a>
-          <a
-            href="#contact"
-            className="px-4 py-1.5 border border-white/50 rounded-full text-white text-sm font-bold hover:border-white hover:scale-105 transition"
-          >
-            Hubungi saya
-          </a>
-        </section>
-
-        {/* TENTANG SAYA (gaya kartu "About" artis) */}
-        <section id="about" className="px-4 md:px-8 mt-6 scroll-mt-16">
-          <h2 className="text-2xl font-bold text-white mb-4">Tentang Saya</h2>
-          <div className="relative max-w-2xl aspect-4/5 sm:aspect-16/10 rounded-lg overflow-hidden">
-            <Image
-              src="/images/Febriel-culture.jpg"
-              alt={`Foto ${profile.name}`}
-              fill
-              loading="eager"
-              sizes="(min-width: 768px) 672px, 100vw"
-              className="object-cover object-[50%_30%]"
-            />
-            <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/40 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-5 md:p-8 space-y-3">
-              <p className="text-white text-xl md:text-2xl font-bold">
-                {profile.status}
-              </p>
-              <p className="text-white/85 max-w-[60ch] leading-relaxed">
-                Lulusan SMK yang terbiasa bekerja dengan komputer, teliti, dan
-                senang mempelajari hal baru. Terbuka untuk berbagai bidang,
-                siap belajar dari nol, bekerja dalam tim, dan bertanggung jawab
-                atas tugas yang diberikan.
-              </p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <a
+                href="#about"
+                className="label inline-flex items-center gap-3 bg-light px-6 py-4 text-void transition-[gap] duration-300 ease-out-expo hover:gap-4"
+              >
+                Masuki gerhana <ArrowDown className="h-3.5 w-3.5" aria-hidden />
+              </a>
+              <a
+                href={`mailto:${profile.email}`}
+                className="label inline-flex items-center border border-light/60 px-6 py-4 transition-colors hover:border-light"
+              >
+                Kirim email
+              </a>
             </div>
           </div>
+        </section>
 
-          <div className="mt-8 grid md:grid-cols-2 gap-8 max-w-4xl">
-            {[
-              { label: "Keahlian", items: skills },
-              { label: "Sikap Kerja", items: softSkills },
-            ].map((group) => (
-              <div key={group.label}>
-                <h3 className="text-white font-bold mb-3">{group.label}</h3>
-                <ul className="flex flex-wrap gap-2">
-                  {group.items.map((s) => (
-                    <li
-                      key={s}
-                      className="px-3 py-1.5 bg-[#2a2a2a] text-white text-sm rounded-full"
+        {/* K1: TENTANG */}
+        <section id="about" className={`${wrap} py-28 md:py-40`}>
+          <Head id="about">Tentang</Head>
+          <div className="grid gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-24">
+            <div>
+              <p className="max-w-[30ch] text-3xl leading-[1.3] tracking-[-0.01em] md:text-[2.5rem]">{profile.intro}</p>
+              <div className="mt-12 max-w-[58ch] space-y-6 text-lg leading-relaxed opacity-80 md:text-xl">
+                {profile.bio.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+            </div>
+            <dl className="self-start border-t border-light/20">
+              {profile.facts.map((f) => (
+                <div key={f.label} className="border-b border-light/15 py-5">
+                  <dt className="label opacity-70">{f.label}</dt>
+                  <dd className="mt-2 text-xl leading-snug">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        {/* K2: PENGALAMAN */}
+        <section id="experience" className={`${wrap} py-28 md:py-40`}>
+          <Head id="experience">Pengalaman</Head>
+          <ol>
+            {experiences.map((exp) => (
+              <li
+                key={exp.title}
+                className="grid gap-3 border-b border-light/15 py-10 first:pt-0 md:grid-cols-[9rem_minmax(0,1fr)_minmax(0,1.25fr)] md:gap-10"
+              >
+                <span className="measure pt-2 opacity-70">{exp.date}</span>
+                <div>
+                  <h3 className="text-3xl leading-tight">{exp.title}</h3>
+                  <p className="mt-1 text-lg italic opacity-70">{exp.location}</p>
+                </div>
+                <div>
+                  <p className="max-w-[60ch] text-lg leading-relaxed opacity-80">{exp.description}</p>
+                  {exp.link && (
+                    <div className="mt-6">
+                      <Visit href={exp.link.href} label={exp.link.label} />
+                    </div>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* TOTALITAS: KARYA */}
+        <section id="projects" className={`${wrap} py-28 md:py-40`}>
+          <Head id="projects">Karya</Head>
+          <ol className="grid gap-24 md:gap-32">
+            {featured.map((p, i) => (
+              <li key={p.title} className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-16">
+                <a
+                  href={p.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  tabIndex={-1}
+                  aria-hidden
+                  className={`group block overflow-hidden border border-light/15 ${i % 2 ? "lg:order-2" : ""}`}
+                >
+                  <Image
+                    src={p.image!}
+                    alt=""
+                    width={1920}
+                    height={1200}
+                    sizes="(min-width: 1024px) 60vw, 100vw"
+                    className="aspect-16/10 w-full object-cover object-top opacity-85 grayscale transition-[opacity,scale] duration-700 ease-out-expo group-hover:scale-[1.015] group-hover:opacity-100 motion-reduce:transition-none"
+                  />
+                </a>
+                <div>
+                  <p className="measure opacity-70">{p.meta}</p>
+                  <h3 className="mt-4 text-4xl leading-none tracking-[-0.01em] md:text-6xl">{p.title}</h3>
+                  <p className="mt-6 max-w-[44ch] text-lg leading-relaxed opacity-80">{p.description}</p>
+                  <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4">
+                    <Visit href={p.link} label={`Kunjungi ${p.title}`} />
+                    {p.repo && <Visit href={p.repo} label="Kode di GitHub" />}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <h3 className="label mb-2 mt-28 opacity-70 md:mt-36">Karya lain</h3>
+          <ul>
+            {others.map((p) => (
+              <li
+                key={p.title}
+                className="grid gap-4 border-b border-light/15 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_auto] md:items-baseline md:gap-10"
+              >
+                <div>
+                  <h4 className="text-2xl leading-tight md:text-3xl">{p.title}</h4>
+                  <p className="measure mt-2 opacity-70">{p.meta}</p>
+                </div>
+                <p className="max-w-[56ch] text-lg leading-relaxed opacity-75">{p.description}</p>
+                <span className="flex flex-wrap gap-x-8 gap-y-3 md:justify-end">
+                  {p.link !== "#" && <Visit href={p.link} />}
+                  {p.repo && <Visit href={p.repo} label="Kode di GitHub" />}
+                  {p.link === "#" && !p.repo && <span className="label opacity-65">Belum dipublikasikan</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <ThirdContact />
+
+        {/* SISI TERANG */}
+        <div className="side-light">
+          {/* K3: GALERI */}
+          <section id="drawings" className={`${wrap} pb-28 pt-16 md:pb-40`}>
+            <Head id="drawings">Galeri</Head>
+            <Gallery />
+          </section>
+
+          {/* K4: SERTIFIKAT */}
+          <section id="certificates" className={`${wrap} py-28 md:py-40`}>
+            <Head id="certificates">Sertifikat</Head>
+            <Certificates />
+          </section>
+
+          {/* TERANG: KONTAK */}
+          <section id="contact" className={`${wrap} pb-16 pt-28 md:pt-40`}>
+            <Head id="contact">Kontak</Head>
+            <div className="grid gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] lg:gap-24">
+              <div>
+                <p className="max-w-[14ch] text-[clamp(3rem,7vw,6.5rem)] leading-[0.95] tracking-[-0.02em]">
+                  Punya lowongan yang <em>cocok</em>?
+                </p>
+                <p className="mt-8 max-w-[40ch] text-xl opacity-75">
+                  Saya siap untuk wawancara kapan saja. Silakan hubungi saya.
+                </p>
+                <div className="mt-12 flex flex-wrap gap-3">
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="label inline-flex items-center gap-3 bg-void px-6 py-4 text-light transition-[gap] duration-300 ease-out-expo hover:gap-4"
+                  >
+                    <Mail className="h-4 w-4" aria-hidden /> Kirim email
+                  </a>
+                  <CopyEmail
+                    email={profile.email}
+                    className="label inline-flex items-center gap-3 border border-void/50 px-6 py-4 transition-colors hover:border-void"
+                  />
+                  {profile.whatsapp && (
+                    <a
+                      href={`https://wa.me/${profile.whatsapp}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="label inline-flex items-center gap-3 border border-void/50 px-6 py-4 transition-colors hover:border-void"
                     >
-                      {s}
+                      <MessageCircle className="h-4 w-4" aria-hidden /> WhatsApp
+                    </a>
+                  )}
+                </div>
+                <p className="measure mt-6 opacity-60">{profile.email}</p>
+              </div>
+              <div>
+                <h3 className="label mb-2 opacity-70">Di tempat lain</h3>
+                <ul>
+                  {[
+                    { name: "GitHub", href: profile.github, note: "Bilzebubb" },
+                    { name: "Instagram", href: profile.instagram, note: "@febbbzzzzzzz" },
+                    { name: "YouTube", href: profile.youtube, note: "@Bilzebubb" },
+                  ].map((l) => (
+                    <li key={l.name} className="border-b border-void/15 py-5">
+                      <Visit href={l.href} label={l.name} />
+                      <span className="measure mt-2 block normal-case! opacity-60">{l.note}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-            ))}
-          </div>
-        </section>
-      </div>
+            </div>
 
-      {/* PENGALAMAN (gaya daftar lagu) */}
-      <section id="experience" className="px-4 md:px-8 mt-12 max-w-5xl scroll-mt-16">
-        <h2 className="text-2xl font-bold text-white mb-4">Pengalaman</h2>
-        <div className="grid grid-cols-[16px_1fr] sm:grid-cols-[16px_1fr_auto] md:grid-cols-[16px_4fr_2fr_minmax(110px,1fr)] gap-x-4 px-2 sm:px-4 pb-2 mb-2 border-b border-white/10 text-sm text-gray-400">
-          <div>#</div>
-          <div>Judul</div>
-          <div className="hidden md:block">Tempat</div>
-          <div className="hidden sm:flex justify-end">
-            <Clock className="w-4 h-4" aria-label="Waktu" />
-          </div>
-        </div>
-        <ol>
-          {experiences.map((exp, i) => (
-            <li
-              key={exp.title}
-              className="grid grid-cols-[16px_1fr] sm:grid-cols-[16px_1fr_auto] md:grid-cols-[16px_4fr_2fr_minmax(110px,1fr)] gap-x-4 items-center px-2 sm:px-4 py-2 rounded-md hover:bg-white/10 transition-colors"
-            >
-              <span className="text-gray-400 tabular-nums">{i + 1}</span>
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded bg-[#282828] flex items-center justify-center shrink-0">
-                  <exp.icon className="w-5 h-5 text-gray-300" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-white">{exp.title}</p>
-                  <p className="text-sm text-gray-400">{exp.description}</p>
-                  <p className="sm:hidden mt-1 text-xs text-gray-400">
-                    {exp.date} • {exp.location}
-                  </p>
-                </div>
-              </div>
-              <span className="hidden md:block text-sm text-gray-400">
-                {exp.location}
+            <footer className="label mt-28 flex flex-wrap justify-between gap-4 border-t border-void/20 pt-6 opacity-70 lg:mb-14">
+              <span>
+                © {new Date().getFullYear()} {profile.name}
               </span>
-              <span className="hidden sm:block text-sm text-gray-400 text-right tabular-nums whitespace-nowrap">
-                {exp.date}
-              </span>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* KARYA (gaya diskografi) */}
-      <section id="projects" className="px-1 md:px-5 mt-12 scroll-mt-16">
-        <h2 className="text-2xl font-bold text-white mb-2 px-3">Karya</h2>
-        <div className="shelf flex overflow-x-auto snap-x snap-mandatory scroll-px-3 md:grid md:grid-cols-[repeat(auto-fill,minmax(180px,1fr))] md:overflow-visible">
-          {projects.map((p) => (
-            <AlbumCard
-              key={p.title}
-              title={p.title}
-              subtitle={p.description}
-              cover={p.title}
-              color={p.color}
-              icon={p.icon}
-              link={p.link}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* SERTIFIKAT */}
-      <section id="certificates" className="px-1 md:px-5 mt-10 scroll-mt-16">
-        <h2 className="text-2xl font-bold text-white mb-2 px-3">Sertifikat</h2>
-        <div className="shelf flex overflow-x-auto snap-x snap-mandatory scroll-px-3 md:grid md:grid-cols-[repeat(auto-fill,minmax(180px,1fr))] md:overflow-visible">
-          {certificates.map((c) => (
-            <AlbumCard
-              key={c.title}
-              title={c.title}
-              subtitle={`${c.date} • ${c.issuer}`}
-              cover={c.issuer}
-              color={c.color}
-              icon={c.icon}
-              link={c.link}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* KONTAK */}
-      <footer id="contact" className="px-4 md:px-8 mt-20 scroll-mt-16">
-        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-          <div>
-            <h2 className="text-white font-bold text-2xl mb-2">
-              Punya lowongan yang cocok?
-            </h2>
-            <p className="text-gray-400">
-              Saya siap untuk wawancara kapan saja. Silakan hubungi saya.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={`mailto:${profile.email}`}
-              className="flex items-center gap-2 px-6 py-3 rounded-full bg-brand text-black font-bold hover:scale-105 hover:bg-[#3be477] transition"
-            >
-              <Mail className="w-5 h-5" />
-              Kirim email
-            </a>
-            {profile.whatsapp && (
-              <a
-                href={`https://wa.me/${profile.whatsapp}`}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 px-6 py-3 rounded-full border border-white/50 text-white font-bold hover:border-white hover:scale-105 transition"
-              >
-                <MessageCircle className="w-5 h-5" />
-                WhatsApp
+              <a href="#top" className="inline-flex items-center gap-2 hover:opacity-100">
+                Kembali ke awal gerhana <ArrowUp className="h-3.5 w-3.5" aria-hidden />
               </a>
-            )}
-          </div>
+            </footer>
+          </section>
         </div>
-      </footer>
-    </div>
+      </main>
+    </MotionRoot>
   );
 }
