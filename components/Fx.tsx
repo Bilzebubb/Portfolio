@@ -27,7 +27,7 @@ export function CopyEmail({ email, className = "" }: { email: string; className?
       className={className}
     >
       {done ? <Check className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
-      <span aria-live="polite">{done ? "Tersalin" : "Salin alamat email"}</span>
+      <span aria-live="polite">{done ? "Copied" : "Copy email address"}</span>
     </button>
   );
 }

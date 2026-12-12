@@ -23,7 +23,7 @@ export default function ThirdContact() {
     {/* Versi tanpa gerak untuk pengguna yang memilih "kurangi gerakan". */}
     <div className="side-light hidden min-h-[60vh] items-center justify-center px-5 text-center motion-reduce:flex">
       <p className="max-w-[18ch] text-5xl leading-[1.05] md:text-7xl">
-        Totalitas berakhir. <em>Cahaya kembali.</em>
+        Totality ends. <em>The light returns.</em>
       </p>
     </div>
     <div ref={ref} aria-hidden className="relative h-[260vh] motion-reduce:hidden">
@@ -46,14 +46,14 @@ export default function ThirdContact() {
             />
           </div>
           <motion.p style={{ opacity: lineOut }} className="absolute inset-x-0 bottom-[12vh] text-center text-3xl italic md:text-4xl">
-            Totalitas.
+            Totality.
           </motion.p>
         </div>
 
         {/* Terang: lingkaran cahaya yang meluas dari cincin berlian. */}
         <motion.div style={{ clipPath: clip }} className="side-light absolute inset-0 flex items-center justify-center px-5">
           <motion.p style={{ opacity: lineIn }} className="max-w-[16ch] text-center text-5xl leading-[1.05] md:text-7xl">
-            Lalu cahaya <em>kembali</em>.
+            Then the light <em>returns</em>.
           </motion.p>
         </motion.div>
       </div>

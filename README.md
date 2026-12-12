@@ -1,57 +1,57 @@
-# Gerhana Total — Portfolio Febriel Mezia Dinaldi
+# Total Eclipse — Portfolio of Febriel Mezia Dinaldi
 
-Portfolio pribadi yang dibangun sebagai satu gerhana matahari total. Pengunjung masuk dalam gelap, mencapai totalitas di bagian Karya, lalu cahaya kembali dan sisa halaman menjadi terang.
+A personal portfolio built as a single total solar eclipse. Visitors enter in darkness, reach totality at the Projects section, then the light returns and the rest of the page turns bright.
 
-## Asal tema
+## Where the theme comes from
 
-Temanya berasal dari karakter orisinal yang sudah lama saya bayangkan: **setengah iblis, setengah malaikat**, dengan kekuatan kegelapan dan cahaya. Gerhana total adalah satu-satunya saat gelap dan terang benar-benar bertemu di langit, jadi gerhana dipakai sebagai wujud karakter itu, bukan sebagai hiasan.
+The theme comes from an original character I have imagined for a long time: **half demon, half angel**, wielding the powers of darkness and light. A total eclipse is the one moment when dark and light truly meet in the sky, so the eclipse serves as that character's form, not as decoration.
 
-## Alur halaman
+## Page flow
 
-Setiap bagian adalah satu fase gerhana. Istilahnya diambil dari astronomi: K1–K4 adalah empat *kontak* dalam gerhana total.
+Each section is one phase of the eclipse. The terms come from astronomy: C1–C4 are the four *contacts* of a total eclipse.
 
-| Bagian | Fase | Artinya |
+| Section | Phase | Meaning |
 |---|---|---|
-| Pembuka | — | Bulan baru menutup sebagian matahari |
-| Tentang | K1 | Kontak pertama: bulan menyentuh tepi matahari |
-| Pengalaman | K2 | Kontak kedua: totalitas dimulai |
-| Karya | Totalitas | Matahari tertutup penuh, hanya korona yang terlihat |
-| Galeri | K3 | Kontak ketiga: cahaya muncul lagi |
-| Sertifikat | K4 | Kontak keempat: bulan lepas dari matahari |
-| Kontak | Terang | Siang kembali |
+| Opening | — | The new moon covers part of the sun |
+| About | C1 | First contact: the moon touches the edge of the sun |
+| Experience | C2 | Second contact: totality begins |
+| Projects | Totality | The sun is fully covered; only the corona is visible |
+| Gallery | C3 | Third contact: the light reappears |
+| Certificates | C4 | Fourth contact: the moon leaves the sun |
+| Contact | Daylight | Day returns |
 
-Ikon bulan kecil di menu atas dan garis di sisi kanan layar ikut berubah sesuai fase bagian yang sedang dibaca.
+The small moon icons in the top menu and the line on the right edge of the screen change with the phase of the section being read.
 
-## Momen-momen utama
+## Key moments
 
-- **Gerhana di layar pertama.** Bulan mengikuti kursor, sehingga sabit matahari dan titik cahaya terang ("cincin berlian") berpindah ke sisi yang terbuka. Saat halaman digulir, bulan menutup matahari sepenuhnya.
-- **Korona yang hidup.** Cahaya di sekeliling bulan digambar di canvas dari sekitar 900 helai cahaya. Dua lapis korona berputar pelan berlawanan arah, dan satu lapis terang-redup seperti bernapas.
-- **Kontak ketiga.** Setelah Karya, titik cahaya menyala lalu lingkaran putih melebar sampai seluruh halaman berbalik menjadi terang: *"Lalu cahaya kembali."*
-- **Galeri.** Gambar pensil dipajang sebagai *pelat* bernomor (Pelat I, II, …), seperti label karya di pameran.
+- **The eclipse on the first screen.** The moon follows the cursor, so the solar crescent and the bright point of light (the "diamond ring") move to the exposed side. As the page scrolls, the moon covers the sun completely.
+- **A living corona.** The light around the moon is drawn on a canvas from about 900 strands of light. Two corona layers rotate slowly in opposite directions, and one layer brightens and dims as if breathing.
+- **Third contact.** After Projects, a point of light flares and a white circle expands until the whole page flips to light: *"Then the light returns."*
+- **Gallery.** Pencil drawings are displayed as numbered *plates* (Plate I, II, …), like artwork labels in an exhibition.
 
-## Bahasa visual
+## Visual language
 
-- **Dua warna saja:** hitam `#000000` dan putih hangat `#f6f3ec`. Tidak ada warna lain; kedalaman datang dari opasitas dan garis tipis.
-- **Huruf:** Bodoni Moda, huruf Didone dengan goresan sangat tipis dan sangat tebal, terang dan gelap dalam satu huruf. JetBrains Mono hanya untuk ukuran dan tanggal, seperti catatan alat pengamatan.
-- **Tanpa efek templat:** tidak ada warna neon, partikel, atau teks berjalan.
-- **Gerak bisa dimatikan:** jika perangkat diatur untuk mengurangi animasi, semua gerakan berhenti dan perpindahan ke terang menjadi batas yang tegas.
+- **Only two colors:** black `#000000` and warm white `#f6f3ec`. No other colors; depth comes from opacity and thin rules.
+- **Type:** Bodoni Moda, a Didone face with hairline and heavy strokes, light and dark in a single letter. JetBrains Mono only for measurements and dates, like notes from an observing instrument.
+- **No template effects:** no neon colors, particles, or marquee text.
+- **Motion can be turned off:** if the device is set to reduce motion, all movement stops and the shift to light becomes a hard edge.
 
-Detail lengkap sistem desainnya ada di [`DESIGN.md`](DESIGN.md).
+The full design system is documented in [`DESIGN.md`](DESIGN.md).
 
-## Teknologi
+## Tech
 
-Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, dan Framer Motion.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, and Framer Motion.
 
 ```bash
 npm install
 npm run dev     # http://localhost:3000
-npm run build   # build produksi, sekaligus cek tipe
+npm run build   # production build, also runs the type check
 npm run lint
 ```
 
-## Mengubah isi
+## Editing content
 
-Semua isi ada di [`lib/data.ts`](lib/data.ts): profil, pengalaman, karya, gambar, dan sertifikat.
+All content lives in [`lib/data.ts`](lib/data.ts): profile, experience, projects, drawings, and certificates.
 
-- **Gambar baru:** taruh filenya di `public/gambar/`, lalu tambahkan `{ src, title, medium, year, width, height }` ke `drawings`. Nomor pelatnya terisi otomatis.
-- **Karya:** karya yang punya `image` (screenshot 1920×1200 di `public/karya/`) tampil besar di atas; yang lain masuk "Karya lain".
+- **New drawing:** put the file in `public/gambar/`, then add `{ src, title, medium, year, width, height }` to `drawings`. The plate number fills in automatically.
+- **Projects:** projects with an `image` (a 1920×1200 screenshot in `public/karya/`) are shown large at the top; the rest go under "Other projects".

@@ -65,7 +65,7 @@ function Lightbox({ items, index, onChange }: { items: Item[]; index: number | n
               className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full hover:bg-light/10"
             >
               <X className="h-5 w-5" aria-hidden />
-              <span className="sr-only">Tutup</span>
+              <span className="sr-only">Close</span>
             </button>
           </div>
 
@@ -98,7 +98,7 @@ function Lightbox({ items, index, onChange }: { items: Item[]; index: number | n
                   className="absolute left-4 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-light/30 hover:bg-light hover:text-void md:flex"
                 >
                   <ArrowLeft className="h-5 w-5" aria-hidden />
-                  <span className="sr-only">Sebelumnya</span>
+                  <span className="sr-only">Previous</span>
                 </button>
                 <button
                   type="button"
@@ -106,7 +106,7 @@ function Lightbox({ items, index, onChange }: { items: Item[]; index: number | n
                   className="absolute right-4 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-light/30 hover:bg-light hover:text-void md:flex"
                 >
                   <ArrowRight className="h-5 w-5" aria-hidden />
-                  <span className="sr-only">Berikutnya</span>
+                  <span className="sr-only">Next</span>
                 </button>
               </>
             )}
@@ -152,11 +152,11 @@ export function Gallery() {
               <span className="mt-4 block md:mt-0">
                 <span className="block text-3xl italic underline-offset-4 group-hover:underline">{d.title}</span>
                 <span className="measure mt-2 block opacity-70">
-                  Pelat {roman[i] ?? i + 1} · {d.medium} · {d.year}
+                  Plate {roman[i] ?? i + 1} · {d.medium} · {d.year}
                 </span>
                 {single && (
                   <span className="mt-10 block max-w-[28ch] text-lg opacity-70">
-                    Gambar-gambar lain sedang dikerjakan dan akan dipajang di sini satu per satu.
+                    More drawings are in progress and will be hung here one by one.
                   </span>
                 )}
               </span>
@@ -166,7 +166,7 @@ export function Gallery() {
       </ul>
       {!single && (
         <p className="mt-14 max-w-[52ch] text-lg opacity-70">
-          Gambar-gambar lain sedang dikerjakan dan akan dipajang di sini satu per satu.
+          More drawings are in progress and will be hung here one by one.
         </p>
       )}
       <Lightbox items={items} index={index} onChange={setIndex} />
@@ -196,11 +196,11 @@ export function Certificates() {
               </span>
               {c.link !== "#" ? (
                 <span className="label flex items-center gap-1.5">
-                  {isImage(c.link) ? "Lihat" : "Buka"}
+                  {isImage(c.link) ? "View" : "Open"}
                   <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 ease-out-expo group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
                 </span>
               ) : (
-                <span className="label opacity-65">Berkas belum diunggah</span>
+                <span className="label opacity-65">File not uploaded yet</span>
               )}
             </>
           );

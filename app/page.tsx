@@ -13,7 +13,7 @@ const phase = Object.fromEntries(sections.map((s) => [s.id, s]));
 const featured = projects.filter((p) => p.image);
 const others = projects.filter((p) => !p.image);
 
-function Visit({ href, label = "Kunjungi" }: { href: string; label?: string }) {
+function Visit({ href, label = "Visit" }: { href: string; label?: string }) {
   return (
     <a
       href={href}
@@ -73,13 +73,13 @@ export default function Home() {
                 href="#about"
                 className="label inline-flex items-center gap-3 bg-light px-6 py-4 text-void transition-[gap] duration-300 ease-out-expo hover:gap-4"
               >
-                Masuki gerhana <ArrowDown className="h-3.5 w-3.5" aria-hidden />
+                Enter the eclipse <ArrowDown className="h-3.5 w-3.5" aria-hidden />
               </a>
               <a
                 href={`mailto:${profile.email}`}
                 className="label inline-flex items-center border border-light/60 px-6 py-4 transition-colors hover:border-light"
               >
-                Kirim email
+                Send an email
               </a>
             </div>
           </div>
@@ -87,7 +87,7 @@ export default function Home() {
 
         {/* K1: TENTANG */}
         <section id="about" className={`${wrap} py-28 md:py-40`}>
-          <Head id="about">Tentang</Head>
+          <Head id="about">About</Head>
           <div className="grid gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-24">
             <div>
               <p className="max-w-[30ch] text-3xl leading-[1.3] tracking-[-0.01em] md:text-[2.5rem]">{profile.intro}</p>
@@ -110,7 +110,7 @@ export default function Home() {
 
         {/* K2: PENGALAMAN */}
         <section id="experience" className={`${wrap} py-28 md:py-40`}>
-          <Head id="experience">Pengalaman</Head>
+          <Head id="experience">Experience</Head>
           <ol>
             {experiences.map((exp) => (
               <li
@@ -137,7 +137,7 @@ export default function Home() {
 
         {/* TOTALITAS: KARYA */}
         <section id="projects" className={`${wrap} py-28 md:py-40`}>
-          <Head id="projects">Karya</Head>
+          <Head id="projects">Projects</Head>
           <ol className="grid gap-24 md:gap-32">
             {featured.map((p, i) => (
               <li key={p.title} className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-16">
@@ -163,15 +163,15 @@ export default function Home() {
                   <h3 className="mt-4 text-4xl leading-none tracking-[-0.01em] md:text-6xl">{p.title}</h3>
                   <p className="mt-6 max-w-[44ch] text-lg leading-relaxed opacity-80">{p.description}</p>
                   <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4">
-                    <Visit href={p.link} label={`Kunjungi ${p.title}`} />
-                    {p.repo && <Visit href={p.repo} label="Kode di GitHub" />}
+                    <Visit href={p.link} label={`Visit ${p.title}`} />
+                    {p.repo && <Visit href={p.repo} label="Code on GitHub" />}
                   </div>
                 </div>
               </li>
             ))}
           </ol>
 
-          <h3 className="label mb-2 mt-28 opacity-70 md:mt-36">Karya lain</h3>
+          <h3 className="label mb-2 mt-28 opacity-70 md:mt-36">Other projects</h3>
           <ul>
             {others.map((p) => (
               <li
@@ -185,8 +185,8 @@ export default function Home() {
                 <p className="max-w-[56ch] text-lg leading-relaxed opacity-75">{p.description}</p>
                 <span className="flex flex-wrap gap-x-8 gap-y-3 md:justify-end">
                   {p.link !== "#" && <Visit href={p.link} />}
-                  {p.repo && <Visit href={p.repo} label="Kode di GitHub" />}
-                  {p.link === "#" && !p.repo && <span className="label opacity-65">Belum dipublikasikan</span>}
+                  {p.repo && <Visit href={p.repo} label="Code on GitHub" />}
+                  {p.link === "#" && !p.repo && <span className="label opacity-65">Not published yet</span>}
                 </span>
               </li>
             ))}
@@ -199,33 +199,33 @@ export default function Home() {
         <div className="side-light">
           {/* K3: GALERI */}
           <section id="drawings" className={`${wrap} pb-28 pt-16 md:pb-40`}>
-            <Head id="drawings">Galeri</Head>
+            <Head id="drawings">Gallery</Head>
             <Gallery />
           </section>
 
           {/* K4: SERTIFIKAT */}
           <section id="certificates" className={`${wrap} py-28 md:py-40`}>
-            <Head id="certificates">Sertifikat</Head>
+            <Head id="certificates">Certificates</Head>
             <Certificates />
           </section>
 
           {/* TERANG: KONTAK */}
           <section id="contact" className={`${wrap} pb-16 pt-28 md:pt-40`}>
-            <Head id="contact">Kontak</Head>
+            <Head id="contact">Contact</Head>
             <div className="grid gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] lg:gap-24">
               <div>
                 <p className="max-w-[14ch] text-[clamp(3rem,7vw,6.5rem)] leading-[0.95] tracking-[-0.02em]">
-                  Punya lowongan yang <em>cocok</em>?
+                  Have a role that <em>fits</em>?
                 </p>
                 <p className="mt-8 max-w-[40ch] text-xl opacity-75">
-                  Saya siap untuk wawancara kapan saja. Silakan hubungi saya.
+                  I&rsquo;m ready to interview any time. Get in touch.
                 </p>
                 <div className="mt-12 flex flex-wrap gap-3">
                   <a
                     href={`mailto:${profile.email}`}
                     className="label inline-flex items-center gap-3 bg-void px-6 py-4 text-light transition-[gap] duration-300 ease-out-expo hover:gap-4"
                   >
-                    <Mail className="h-4 w-4" aria-hidden /> Kirim email
+                    <Mail className="h-4 w-4" aria-hidden /> Send an email
                   </a>
                   <CopyEmail
                     email={profile.email}
@@ -245,7 +245,7 @@ export default function Home() {
                 <p className="measure mt-6 opacity-60">{profile.email}</p>
               </div>
               <div>
-                <h3 className="label mb-2 opacity-70">Di tempat lain</h3>
+                <h3 className="label mb-2 opacity-70">Elsewhere</h3>
                 <ul>
                   {[
                     { name: "GitHub", href: profile.github, note: "Bilzebubb" },
@@ -266,7 +266,7 @@ export default function Home() {
                 © {new Date().getFullYear()} {profile.name}
               </span>
               <a href="#top" className="inline-flex items-center gap-2 hover:opacity-100">
-                Kembali ke awal gerhana <ArrowUp className="h-3.5 w-3.5" aria-hidden />
+                Back to the start of the eclipse <ArrowUp className="h-3.5 w-3.5" aria-hidden />
               </a>
             </footer>
           </section>

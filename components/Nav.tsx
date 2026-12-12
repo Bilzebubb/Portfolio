@@ -45,7 +45,7 @@ export default function Nav() {
           <a href="#top" className="label pointer-events-auto whitespace-nowrap py-3">
             {profile.shortName}
           </a>
-          <nav aria-label="Fase halaman" className="pointer-events-auto">
+          <nav aria-label="Page phases" className="pointer-events-auto">
             <ul className="flex items-center gap-1 lg:gap-6">
               {sections.map((s) => {
                 const on = active === s.id;

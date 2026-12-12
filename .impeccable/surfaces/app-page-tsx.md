@@ -7,7 +7,7 @@ related_targets: []
 
 # Surface: portfolio single page (app/page.tsx)
 
-Mode: Experience. Audience: recruiters opening the link from a CV, and anyone the owner shares his drawings with. Job: understand who Febriel is, see his work and drawings, make contact (email). Constraints: content from lib/data.ts, Indonesian copy, responsive 390 to 1440+, reduced motion honoured.
+Mode: Experience. Audience: recruiters opening the link from a CV, and anyone the owner shares his drawings with. Job: understand who Febriel is, see his work and drawings, make contact (email). Constraints: content from lib/data.ts, English copy, responsive 390 to 1440+, reduced motion honoured.
 
 ## Direction contract
 

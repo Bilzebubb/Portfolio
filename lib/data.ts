@@ -9,25 +9,25 @@ import {
 export const profile = {
   name: "Febriel Mezia D",
   shortName: "Febriel M.D.",
-  badge: "Fresh Graduate SMK · Siap Kerja",
-  status: "Sedang mencari pekerjaan",
+  badge: "Vocational High School Graduate · Ready to Work",
+  status: "Looking for work",
   // Kalimat pembuka di hero.
   tagline:
-    "Saya membuat aplikasi dan website, dari ide sampai bisa dipakai orang. Di luar layar, saya menggambar dengan pensil.",
+    "I build apps and websites, from the first idea to something people actually use. Away from the screen, I draw in pencil.",
   // Bagian Tentang: kalimat besar, lalu paragraf.
   intro:
-    "Saya Febriel, lulusan Rekayasa Perangkat Lunak. Saya membuat aplikasi yang benar-benar dipakai: tempat nonton anime tanpa iklan, pencatat keuangan, sampai catur dengan skill di tiap bidak.",
+    "I'm Febriel, a Software Engineering graduate. I build apps people really use: an ad-free anime streaming app, a money tracker, even chess where every piece has a skill.",
   bio: [
-    "Aplikasi-aplikasi itu saya kerjakan sendiri, dari rancangan tampilan sampai bisa dipakai orang. Saya juga ikut membangun LoyalBlox, website top up Robux, bersama tim.",
-    "Selama PKL saya bekerja di dua tempat. Di tim dokumentasi, saya memproduksi 21 video modul pembelajaran dan meliput kegiatan resmi perusahaan. Di bagian verifikasi data, saya memproses lebih dari 300 data per hari sesuai target dan menjaga kerahasiaannya.",
-    "Saya sedang mencari pekerjaan dan terbuka untuk berbagai posisi tingkat awal, di bidang teknologi maupun di luar itu.",
+    "I built those apps on my own, from interface design to release. I also helped a team build LoyalBlox, a Robux top-up website.",
+    "During my internships I worked at two companies. On a documentation team, I produced 21 video lessons and covered official company events. In data verification, I processed over 300 records a day on target and kept them confidential.",
+    "I'm looking for work and open to entry-level roles, in tech and beyond.",
   ],
   // Ringkasan di samping bagian Tentang.
   facts: [
-    { label: "Pendidikan", value: "Rekayasa Perangkat Lunak, 2023\u2060–\u20602026" },
-    { label: "Membuat", value: "Aplikasi Android, desktop, dan web" },
-    { label: "Juga", value: "Video dokumentasi, pengolahan data, gambar pensil" },
-    { label: "Status", value: "Sedang mencari pekerjaan" },
+    { label: "Education", value: "Software Engineering, 2023\u2060–\u20602026" },
+    { label: "Builds", value: "Android, desktop, and web apps" },
+    { label: "Also", value: "Documentary video, data processing, pencil drawing" },
+    { label: "Status", value: "Looking for work" },
   ],
   email: "febrielmeziadinaldi@gmail.com",
   whatsapp: "", // TODO: isi nomor format 628xxxxxxxxxx agar tombol WhatsApp muncul
@@ -39,12 +39,12 @@ export const profile = {
 // Urutan bagian halaman sebagai fase gerhana.
 // contact = label fase; cover = seberapa tertutup matahari (0 terang, 1 total); dipakai ikon fase di navigasi.
 export const sections = [
-  { id: "about", title: "Tentang", contact: "K1", cover: 0.35 },
-  { id: "experience", title: "Pengalaman", contact: "K2", cover: 0.7 },
-  { id: "projects", title: "Karya", contact: "Totalitas", cover: 1 },
-  { id: "drawings", title: "Galeri", contact: "K3", cover: 0.7 },
-  { id: "certificates", title: "Sertifikat", contact: "K4", cover: 0.35 },
-  { id: "contact", title: "Kontak", contact: "Terang", cover: 0 },
+  { id: "about", title: "About", contact: "C1", cover: 0.35 },
+  { id: "experience", title: "Experience", contact: "C2", cover: 0.7 },
+  { id: "projects", title: "Projects", contact: "Totality", cover: 1 },
+  { id: "drawings", title: "Gallery", contact: "C3", cover: 0.7 },
+  { id: "certificates", title: "Certificates", contact: "C4", cover: 0.35 },
+  { id: "contact", title: "Contact", contact: "Daylight", cover: 0 },
 ];
 
 // Galeri gambar. Taruh file di public/gambar/ lalu tambahkan di sini.
@@ -57,7 +57,7 @@ export const drawings: {
   width: number;
   height: number;
 }[] = [
-  { src: "/gambar/mata-pelat.jpg", title: "Mata", medium: "Pensil di kertas", year: 2026, width: 1500, height: 1100 },
+  { src: "/gambar/mata-pelat.jpg", title: "Eye", medium: "Pencil on paper", year: 2026, width: 1500, height: 1100 },
 ];
 
 export const experiences: {
@@ -69,28 +69,28 @@ export const experiences: {
   link?: { href: string; label: string };
 }[] = [
   {
-    title: "PKL · Tim Dokumentasi",
+    title: "Internship · Documentation Team",
     icon: Briefcase,
     location: "PT ForIT Asta Solusindo",
     date: "Jul - Nov 2025",
     description:
-      "Memproduksi 21 video modul pembelajaran HTML dan CSS Dasar, mendokumentasikan 5 kegiatan resmi perusahaan lewat foto dan video, dan membantu editing konten media perusahaan. Hasil penilaian: Sangat Baik.",
-    link: { href: "https://www.youtube.com/playlist?list=PL8LO-nz3Aw12QwgvOBgA_jvGgvA8wnflH", label: "Tonton video modul" },
+      "Produced 21 video lessons for an HTML and CSS Basics course, documented 5 official company events in photo and video, and helped edit the company's media content. Final evaluation: Excellent.",
+    link: { href: "https://www.youtube.com/playlist?list=PL8LO-nz3Aw12QwgvOBgA_jvGgvA8wnflH", label: "Watch the video lessons" },
   },
   {
-    title: "Pelatihan PKL · Verifikasi Data",
+    title: "Internship Training · Data Verification",
     icon: ClipboardCheck,
     location: "PT Daya Adicipta Motora",
-    date: "Des 2024",
+    date: "Dec 2024",
     description:
-      "Memproses dan mengirim 300+ data per hari ke cabang perbaikan sesuai target harian, mengecek nomor rangka kendaraan, dan menjaga kerahasiaan data perusahaan.",
+      "Processed and sent 300+ records a day to service branches on daily target, checked vehicle frame numbers, and kept company data confidential.",
   },
   {
-    title: "Pendidikan",
+    title: "Education",
     icon: GraduationCap,
-    location: "Rekayasa Perangkat Lunak",
+    location: "Software Engineering",
     date: "2023 - 2026",
-    description: "Lulus sebagai fresh graduate jurusan Rekayasa Perangkat Lunak.",
+    description: "Graduated from the Software Engineering program.",
   },
 ];
 
@@ -107,8 +107,8 @@ export const projects: {
   {
     title: "Wibawang",
     description:
-      "Aplikasi untuk nonton anime subtitle Indonesia dan baca manga, manhwa, serta manhua tanpa iklan. Ada jadwal rilis, notifikasi episode baru, dan lanjut dari posisi terakhir. Tanpa akun; riwayat dan favorit tersimpan di perangkat.",
-    meta: "Dibuat sendiri · Android, Windows, macOS, Linux · TypeScript, Rust (Tauri)",
+      "An ad-free app for watching anime with Indonesian subtitles and reading manga, manhwa, and manhua. It has a release schedule, new-episode notifications, and resumes where you left off. No account needed; history and favorites stay on the device.",
+    meta: "Solo project · Android, Windows, macOS, Linux · TypeScript, Rust (Tauri)",
     link: "https://wibawang.pages.dev",
     repo: "https://github.com/Bilzebubb/Wibawang",
     image: "/karya/wibawang.jpg",
@@ -116,8 +116,8 @@ export const projects: {
   {
     title: "Cicis",
     description:
-      "Aplikasi pencatat keuangan: pemasukan, pengeluaran, dan saldo tiap dompet (tunai, e-wallet, rekening bank). Ada anggaran 50/30/20, transaksi berulang dan cicilan, serta widget di layar utama. Data tersimpan di HP, tanpa akun.",
-    meta: "Dibuat sendiri · Android · Kotlin",
+      "A money tracker for income, expenses, and the balance of each wallet (cash, e-wallets, bank accounts). It has 50/30/20 budgeting, recurring transactions and installments, and a home-screen widget. Data stays on the phone; no account needed.",
+    meta: "Solo project · Android · Kotlin",
     link: "https://cicis.pages.dev",
     repo: "https://github.com/Bilzebubb/cicis",
     image: "/karya/cicis.jpg",
@@ -125,8 +125,8 @@ export const projects: {
   {
     title: "Chess RPG",
     description:
-      "Catur lengkap ditambah satu skill untuk tiap bidak, dengan energi dan jeda. Bisa main berdua di satu perangkat, lawan bot, atau online dengan teman lewat kode room.",
-    meta: "Dibuat sendiri · Web · Next.js, TypeScript",
+      "Full chess plus one skill for every piece, with energy and cooldowns. Play two players on one device, against a bot, or online with a friend using a room code.",
+    meta: "Solo project · Web · Next.js, TypeScript",
     link: "https://chess-rpg-five.vercel.app",
     repo: "https://github.com/Bilzebubb/chess-rpg",
     image: "/karya/chess-rpg.jpg",
@@ -134,24 +134,24 @@ export const projects: {
   {
     title: "LoyalBlox",
     description:
-      "Website top up Robux. Pembeli memilih layanan, membayar lewat QRIS, dan bisa mengecek pesanan dengan kode. Seller dipilih admin, dan uang pembeli ditahan sampai Robux masuk ke akun.",
-    meta: "Proyek bersama · Web",
+      "A Robux top-up website. Buyers pick a service, pay with QRIS, and track their order with a code. Admins choose the sellers, and the buyer's money is held until the Robux reach their account.",
+    meta: "Team project · Web",
     link: "https://loyalblox.com",
     image: "/karya/loyalblox.jpg",
   },
   {
-    title: "Aplikasi Parkir",
+    title: "Parking App",
     description:
-      "Aplikasi web pengelolaan parkir dengan tiga peran: admin mengatur area, tarif, pengguna, dan data kendaraan; petugas mencatat kendaraan masuk dan keluar lalu mencetak struk; pemilik melihat laporan. Ada log aktivitas.",
-    meta: "Dibuat sendiri · Feb–Apr 2026 · Laravel",
+      "A parking management web app with three roles: admins manage areas, rates, users, and vehicle data; attendants log vehicles in and out and print receipts; owners view reports. Includes an activity log.",
+    meta: "Solo project · Feb–Apr 2026 · Laravel",
     link: "#",
     repo: "https://github.com/Bilzebubb/aplikasi-parkir",
   },
   {
     title: "Cafein Holic",
     description:
-      "Web pemesanan untuk kedai kopi: pelanggan scan QR di meja, memilih menu, dan memesan tanpa login. Member mendapat poin dan kode promo. Staf mengelola menu, pesanan, promo, dan mencetak QR meja dari satu panel.",
-    meta: "Dibuat sendiri · 2026 · Laravel, Bootstrap",
+      "An ordering site for a coffee shop: customers scan the QR code on their table, browse the menu, and order without logging in. Members earn points and promo codes. Staff manage the menu, orders, and promos, and print table QR codes from one panel.",
+    meta: "Solo project · 2026 · Laravel, Bootstrap",
     link: "#",
     repo: "https://github.com/Bilzebubb/coffeeshop_app",
   },
@@ -159,7 +159,7 @@ export const projects: {
 
 export const certificates = [
   {
-    title: "Sertifikat Praktik Kerja Lapangan (Sangat Baik)",
+    title: "Internship Certificate (Excellent)",
     issuer: "PT ForIT Asta Solusindo",
     date: "Nov 2025",
     color: "#8a6100",

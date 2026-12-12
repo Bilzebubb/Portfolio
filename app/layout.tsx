@@ -9,7 +9,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variab
 
 export const metadata: Metadata = {
   title: "Febriel Mezia Dinaldi | Portfolio",
-  description: "Portfolio Febriel Mezia Dinaldi: fresh graduate Rekayasa Perangkat Lunak dan penggambar.",
+  description: "Portfolio of Febriel Mezia Dinaldi: Software Engineering graduate and pencil artist.",
 };
 
 export const viewport: Viewport = {
@@ -22,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${serif.variable} ${mono.variable}`}>
+    <html lang="en" className={`${serif.variable} ${mono.variable}`}>
       <body className="font-serif antialiased">{children}</body>
     </html>
   );
